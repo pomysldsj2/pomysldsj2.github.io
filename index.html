@@ -555,6 +555,174 @@
       line-height: 1.7;
     }
 
+    /* Skarb Kibica Component Styles */
+    .skarb-overview-card {
+      background: var(--dsj-panel);
+      border: 3px solid var(--dsj-panel-border);
+      padding: clamp(16px, 3vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+    }
+
+    .skarb-header-content {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skarb-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .skarb-doc-title {
+      font-size: clamp(12px, 1.6vw, 18px);
+      color: var(--dsj-white);
+      line-height: 1.4;
+      text-shadow: 1px 1px 0 #000;
+    }
+
+    .skarb-doc-description {
+      font-size: clamp(8px, 1vw, 11px);
+      color: var(--dsj-yellow-dim);
+      line-height: 1.8;
+    }
+
+    .skarb-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--dsj-border-dim);
+      align-items: center;
+    }
+
+    .retro-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: inherit;
+      font-size: clamp(8px, 0.95vw, 11px);
+      padding: 12px 18px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid;
+      letter-spacing: 0.5px;
+      transition: all 0.15s ease;
+    }
+
+    .retro-btn-primary {
+      background: var(--dsj-yellow);
+      color: #000;
+      border-color: var(--dsj-yellow-bright);
+      box-shadow: 0 4px 0 #8b800f;
+    }
+
+    .retro-btn-primary:hover,
+    .retro-btn-primary:focus {
+      background: var(--dsj-yellow-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #8b800f;
+      color: #000;
+    }
+
+    .retro-btn-primary:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #8b800f;
+    }
+
+    .retro-btn-secondary {
+      background: rgba(0, 0, 0, 0.7);
+      color: var(--dsj-cyan);
+      border-color: var(--dsj-cyan);
+      box-shadow: 0 4px 0 rgba(92, 251, 251, 0.25);
+    }
+
+    .retro-btn-secondary:hover,
+    .retro-btn-secondary:focus {
+      background: var(--dsj-cyan);
+      color: #000;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 rgba(92, 251, 251, 0.35);
+    }
+
+    .retro-btn-secondary:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(92, 251, 251, 0.15);
+    }
+
+    .skarb-features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+      padding-left: 4px;
+    }
+
+    .skarb-feature-item {
+      font-size: clamp(8px, 0.95vw, 11px);
+      color: var(--dsj-yellow-dim);
+      line-height: 1.6;
+    }
+
+    .pdf-viewer-wrap {
+      background: var(--dsj-panel);
+      border: 3px solid var(--dsj-panel-border);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
+
+    .pdf-viewer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(8, 11, 15, 0.98);
+      border-bottom: 2px solid var(--dsj-border-dim);
+      padding: 12px 18px;
+      font-size: clamp(8px, 0.9vw, 10.5px);
+      color: var(--dsj-cyan);
+    }
+
+    .pdf-header-download {
+      color: var(--dsj-yellow);
+      text-decoration: none;
+      font-size: clamp(7.5px, 0.85vw, 10px);
+      transition: color 0.15s ease;
+    }
+
+    .pdf-header-download:hover {
+      color: var(--dsj-white);
+      text-decoration: underline;
+    }
+
+    .pdf-frame {
+      width: 100%;
+      height: clamp(520px, 75vh, 850px);
+      border: none;
+      display: block;
+      background: #111419;
+    }
+
+    .pdf-fallback {
+      padding: 40px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      color: var(--dsj-yellow-dim);
+      font-size: clamp(8px, 1vw, 11px);
+    }
+
     /* Site Footer */
     footer.site-footer {
       margin-top: 20px;
@@ -693,6 +861,9 @@
           <li class="nav-item" id="nav-rekordy">
             <button class="nav-link" onclick="switchTab('rekordy')">Rekordy</button>
           </li>
+          <li class="nav-item" id="nav-skarb-kibica">
+            <button class="nav-link" onclick="switchTab('skarb-kibica')">Skarb Kibica</button>
+          </li>
           <li class="nav-item" id="nav-ciekawostki">
             <button class="nav-link" onclick="switchTab('ciekawostki')">Ciekawostki</button>
           </li>
@@ -726,6 +897,12 @@
         </div>
 
         <div class="news-grid">
+          <article class="news-card" style="cursor: pointer; border-color: var(--dsj-yellow);" onclick="switchTab('skarb-kibica')">
+            <div class="news-meta"><span>NOWOŚĆ</span><span>AUTOR: GR9</span></div>
+            <h3 class="news-heading">Skarb Kibica 2023-2024 stworzony przez GR9!</h3>
+            <p class="news-snippet">Gracz GR9 stworzył 196-stronicową księgę wiedzy o turnieju z pełnymi statystykami i wynikami. Otwórz zakładkę Skarb Kibica, aby przeglądać lub pobrać plik PDF.</p>
+          </article>
+
           <article class="news-card">
             <div class="news-meta"><span>26 MAR 2026</span><span>NTWDSJ2.1 #7</span></div>
             <h3 class="news-heading">Adam Małysz Mistrzem Sezonu 2025/2026!</h3>
@@ -1066,7 +1243,70 @@
         </div>
       </section>
 
-<!-- Tab 3: Ciekawostki -->
+      <!-- Tab: Skarb Kibica -->
+      <section class="tab-section" id="sec-skarb-kibica">
+        <div class="section-title-bar">
+          <h2 class="section-title">SKARB KIBICA 2023–2024</h2>
+          <span style="font-size: 10px; color: var(--dsj-cyan);">KOMPENDIUM WIEDZY O TURNIEJU</span>
+        </div>
+
+        <!-- Document Overview Card -->
+        <div class="skarb-overview-card">
+          <div class="skarb-header-content">
+            <div class="skarb-badge-row">
+              <span class="brand-badge">AUTOR: GR9</span>
+              <div class="stat-pill">TWÓRCA: <span class="stat-val">GR9</span></div>
+              <div class="stat-pill">OBJĘTOŚĆ: <span class="stat-val">196 STRON</span></div>
+              <div class="stat-pill">SEZON: <span class="stat-val">2023/2024</span></div>
+              <div class="stat-pill">FORMAT: <span class="stat-val">PDF (~2.9 MB)</span></div>
+            </div>
+            <h3 class="skarb-doc-title">Kompendium wiedzy o turnieju Deluxe Ski Jump 2 stworzone przez GR9</h3>
+            <p class="skarb-doc-description">
+              Oficjalna księga turniejowa przygotowana w całości przez gracza <strong>GR9</strong>.
+              Zawiera kompleksową bazę wiedzy o zmaganiach z lat 2023–2024:
+            </p>
+            <div class="skarb-features-list">
+              <p class="skarb-feature-item">• Podsumowanie wszystkich konkursów i serii sezonu 2023/2024</p>
+              <p class="skarb-feature-item">• Szczegółowe metryki zawodników, odległości oraz noty sędziowskie</p>
+              <p class="skarb-feature-item">• Profile skoczni, punkty konstrukcyjne i analizy rekordów</p>
+              <p class="skarb-feature-item">• Tabele medalowe oraz unikalne statystyki rywalizacji</p>
+            </div>
+          </div>
+
+          <div class="skarb-actions-row">
+            <a href="data/Skarb%20Kibica%202023-2024wszystkie.pdf" download="Skarb Kibica 2023-2024wszystkie.pdf" class="retro-btn retro-btn-primary">
+              💾 POBIERZ SKARB KIBICA (PDF)
+            </a>
+            <a href="data/Skarb%20Kibica%202023-2024wszystkie.pdf" target="_blank" rel="noopener noreferrer" class="retro-btn retro-btn-secondary">
+              ↗ OTWÓRZ W NOWYM OKNIE
+            </a>
+          </div>
+        </div>
+
+        <!-- PDF Interactive Viewer -->
+        <div class="pdf-viewer-wrap">
+          <div class="pdf-viewer-header">
+            <span>PODGLĄD ONLINE: Skarb Kibica 2023-2024wszystkie.pdf</span>
+            <a href="data/Skarb%20Kibica%202023-2024wszystkie.pdf" download="Skarb Kibica 2023-2024wszystkie.pdf" class="pdf-header-download">
+              [POBIERZ PLIK PDF]
+            </a>
+          </div>
+          <iframe 
+            src="data/Skarb%20Kibica%202023-2024wszystkie.pdf#toolbar=1&navpanes=1" 
+            class="pdf-frame" 
+            title="Skarb Kibica 2023-2024 - Podgląd PDF"
+            loading="lazy">
+            <div class="pdf-fallback">
+              <p>Twoja przeglądarka nie obsługuje osadzonego podglądu plików PDF.</p>
+              <a href="data/Skarb%20Kibica%202023-2024wszystkie.pdf" download="Skarb Kibica 2023-2024wszystkie.pdf" class="retro-btn retro-btn-primary">
+                💾 POBIERZ SKARB KIBICA (PDF)
+              </a>
+            </div>
+          </iframe>
+        </div>
+      </section>
+
+      <!-- Tab 3: Ciekawostki -->
       <section class="tab-section" id="sec-ciekawostki">
         <div class="section-title-bar">
           <h2 class="section-title">CIEKAWOSTKI O DELUXE SKI JUMP 2</h2>
@@ -1123,6 +1363,10 @@ const season2526Data = dsjTournaments.season2526;
       const targetNav = document.getElementById(`nav-${tabId}`);
       if (targetSec) targetSec.classList.add('active');
       if (targetNav) targetNav.classList.add('active');
+
+      if (window.location.hash !== `#${tabId}`) {
+        history.replaceState(null, null, `#${tabId}`);
+      }
     }
 
     // Category Selector
@@ -2141,10 +2385,20 @@ const season2526Data = dsjTournaments.season2526;
         </div>`;
     }
 
+    function handleHash() {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && document.getElementById(`sec-${hash}`)) {
+        switchTab(hash);
+      }
+    }
+
     // Initial Execution
     window.addEventListener('DOMContentLoaded', () => {
       selectCategory('liga');
+      handleHash();
     });
+
+    window.addEventListener('hashchange', handleHash);
   </script>
 </body>
 </html>
