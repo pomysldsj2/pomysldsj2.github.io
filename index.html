@@ -18,10 +18,10 @@
       --dsj-cyan: #5cfbfb;
       --dsj-white: #ffffff;
       --dsj-bg-dark: #07090c;
-      --dsj-panel: rgba(14, 18, 24, 0.94);
+      --dsj-panel: rgba(12, 17, 24, 0.82);
       --dsj-panel-border: #dfd445;
       --dsj-border-dim: #44421b;
-      --dsj-card-bg: rgba(20, 26, 34, 0.88);
+      --dsj-card-bg: rgba(16, 22, 30, 0.78);
     }
 
     * {
@@ -33,10 +33,10 @@
     body {
       background-color: var(--dsj-bg-dark);
       background-image: 
-        radial-gradient(circle at top center, rgba(16, 22, 28, 0.85) 0%, rgba(5, 7, 10, 0.98) 100%),
+        radial-gradient(circle at top center, rgba(10, 16, 24, 0.36) 0%, rgba(5, 8, 14, 0.66) 100%),
         url('dsj_hills_bg.jpg');
       background-size: cover;
-      background-position: center top;
+      background-position: center center;
       background-attachment: fixed;
       color: var(--dsj-yellow);
       font-family: 'Chakra Petch', sans-serif;
@@ -1133,6 +1133,159 @@
       }
     }
 
+  
+    /* Shimmering Retro-Gemini CTA Button in Navbar (calm, no pulsing) */
+    .nav-item-cta {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      padding: 6px 12px;
+    }
+
+    @keyframes retroGeminiFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes retroSheen {
+      0% { transform: translateX(-150%) skewX(-22deg); }
+      40%, 100% { transform: translateX(240%) skewX(-22deg); }
+    }
+
+    .nav-cta-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 18px;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-family: inherit;
+      font-size: clamp(13px, 1.4vw, 15.5px);
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      color: var(--dsj-white);
+      border: 2px solid transparent;
+      border-radius: 4px;
+      background:
+        linear-gradient(135deg, rgba(13, 18, 27, 0.95), rgba(20, 26, 38, 0.94)) padding-box,
+        linear-gradient(120deg, #dfd445, #67d5e8, #7e8ce0, #c89f5d, #67d5e8, #dfd445) border-box;
+      background-size: 100% 100%, 300% 300%;
+      animation: retroGeminiFlow 6.5s ease infinite;
+      box-shadow: 0 0 12px rgba(103, 213, 232, 0.2), 0 0 6px rgba(223, 212, 69, 0.14);
+      overflow: hidden;
+      white-space: nowrap;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, color 0.18s ease;
+      cursor: pointer;
+    }
+
+    .nav-cta-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(223, 212, 69, 0.10), rgba(103, 213, 232, 0.12), rgba(126, 140, 224, 0.12), rgba(200, 159, 93, 0.10));
+      background-size: 300% 300%;
+      animation: retroGeminiFlow 6.5s ease infinite;
+      pointer-events: none;
+    }
+
+    .nav-cta-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 38%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      animation: retroSheen 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .nav-cta-btn .cta-jumper {
+      position: relative;
+      z-index: 1;
+      width: 40px;
+      height: 18px;
+      flex-shrink: 0;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 0 4px rgba(103, 213, 232, 0.25));
+    }
+
+    .nav-cta-btn .cta-label {
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 0 6px rgba(103, 213, 232, 0.25);
+    }
+
+    .nav-cta-btn:hover,
+    .nav-cta-btn:focus {
+      transform: translateY(-1px);
+      box-shadow: 0 0 16px rgba(103, 213, 232, 0.38), 0 0 10px rgba(223, 212, 69, 0.32);
+      color: var(--dsj-yellow-bright);
+    }
+
+    @media (max-width: 780px) {
+      .nav-item-cta {
+        margin-left: 0;
+        width: 100%;
+        padding: 8px 12px;
+        border-top: 1px solid var(--dsj-border-dim);
+      }
+      .nav-cta-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nav-cta-btn,
+      .nav-cta-btn::before,
+      .nav-cta-btn::after {
+        animation: none;
+      }
+    }
+
+  
+    .dropdown-menu {
+      min-width: 290px;
+    }
+    .dropdown-divider {
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--dsj-cyan);
+      background: rgba(8, 12, 18, 0.98);
+      border-top: 2px solid var(--dsj-panel-border);
+      border-bottom: 1px solid var(--dsj-border-dim);
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+    .wyniki-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--dsj-panel);
+      border: 2px solid var(--dsj-border-dim);
+      padding: 10px 14px;
+    }
+    .wyniki-toolbar .comp-controls-bar {
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      flex: 1;
+    }
+
+    .news-card,
+    .standings-snapshot,
+    .scoreboard-table-wrap,
+    .wyniki-toolbar {
+      backdrop-filter: blur(3px);
+    }
   </style>
 </head>
 <body>
@@ -1159,19 +1312,20 @@
             <button class="nav-link" onclick="switchTab('wyniki')">
               Wyniki <span class="nav-arrow">▼</span>
             </button>
-                                                <ul class="dropdown-menu" role="menu">
+            <ul class="dropdown-menu" role="menu">
               <li class="dropdown-item"><a href="#wyniki" onclick="selectCategoryAndTournament('liga', '2026/2027')">Liga #8 (2026/2027) <span class="dropdown-badge">[BIEŻĄCY]</span></a></li>
-              <li class="dropdown-item"><a href="#wyniki" onclick="selectCategoryAndTournament('liga', '2025/2026')">Liga #7 (2025/2026) <span class="dropdown-badge">[OFICJALNY]</span></a></li>
+              <li class="dropdown-item"><a href="#wyniki" onclick="selectCategoryAndTournament('liga', '2025/2026')">Liga #7 (2025/2026)</a></li>
               <li class="dropdown-item"><a href="#wyniki" onclick="selectCategoryAndTournament('liga', '2024/2025')">Liga #6 (2024/2025)</a></li>
-              <li class="dropdown-item"><a href="#wyniki" onclick="selectCategoryAndTournament('wszechczasow', 'wszechczasow')">Tabela Wszechczasów</a></li>
-              <li class="dropdown-item"><a href="#wyniki" onclick="selectCategoryAndTournament('lgp', 'lgp4')">Letnie GP #4 (2024)</a></li>
-              <li class="dropdown-item"><a href="#wyniki" onclick="selectCategoryAndTournament('lgp', 'lgp3')">Letnie GP #3 (2024)</a></li>
-              <li class="dropdown-item"><a href="#wyniki" onclick="selectCategoryAndTournament('maraton', 'maraton2025')">Maraton 2025 (32 skocznie)</a></li>
               <li class="dropdown-item"><a href="#wyniki" onclick="selectCategoryAndTournament('liga', 'sezon_5')">Liga #5 (2023/2024)</a></li>
               <li class="dropdown-item"><a href="#wyniki" onclick="selectCategoryAndTournament('liga', 'sezon_4')">Liga #4 (2022/2023)</a></li>
               <li class="dropdown-item"><a href="#wyniki" onclick="selectCategoryAndTournament('liga', 'sezon_3')">Liga #3 (2021/2022)</a></li>
               <li class="dropdown-item"><a href="#wyniki" onclick="selectCategoryAndTournament('liga', 'sezon_2')">Liga #2 (2020/2021)</a></li>
               <li class="dropdown-item"><a href="#wyniki" onclick="selectCategoryAndTournament('liga', 'sezon_1')">Liga #1 (2019/2020)</a></li>
+              <li class="dropdown-divider">Pozostałe turnieje</li>
+              <li class="dropdown-item"><a href="#wyniki" onclick="selectCategoryAndTournament('lgp', 'lgp4')">Letnie GP #4 (2024)</a></li>
+              <li class="dropdown-item"><a href="#wyniki" onclick="selectCategoryAndTournament('lgp', 'lgp3')">Letnie GP #3 (2024)</a></li>
+              <li class="dropdown-item"><a href="#wyniki" onclick="selectCategoryAndTournament('maraton', 'maraton2025')">Maraton 2025 (32 skocznie)</a></li>
+              <li class="dropdown-item"><a href="#wyniki" onclick="selectCategoryAndTournament('wszechczasow', 'wszechczasow')">Tabela Wszechczasów</a></li>
             </ul>
           </li>
           <li class="nav-item" id="nav-rekordy">
@@ -1182,6 +1336,48 @@
           </li>
           <li class="nav-item" id="nav-ciekawostki">
             <button class="nav-link" onclick="switchTab('ciekawostki')">Ciekawostki</button>
+          </li>
+          <li class="nav-item nav-item-cta">
+            <a href="https://www.facebook.com/pomysldsj2poznan" target="_blank" rel="noopener noreferrer" class="nav-cta-btn" title="Dołącz do naszej ligi DSJ2 na Facebooku!">
+              <svg class="cta-jumper" viewBox="0 0 36 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Far/upper ski (angled up-right with classic upturned tip) -->
+                <rect x="29" y="1" width="2" height="2" fill="#b4c0cf"/>
+                <rect x="26" y="2" width="5" height="2" fill="#99a6b8"/>
+                <rect x="22" y="3" width="6" height="2" fill="#8b98aa"/>
+                <rect x="18" y="4" width="6" height="2" fill="#8b98aa"/>
+                <rect x="14" y="5" width="6" height="2" fill="#7d8a9c"/>
+                <rect x="10" y="6" width="5" height="2" fill="#7d8a9c"/>
+                <!-- Rear ski tail extending left -->
+                <rect x="1" y="9" width="11" height="2" fill="#8f9cae"/>
+                <rect x="1" y="11" width="8" height="1" fill="#727f91"/>
+                <!-- Near/lower ski underneath legs with upturned tip -->
+                <rect x="12" y="12" width="8" height="1" fill="#8f9cae"/>
+                <rect x="16" y="13" width="9" height="1" fill="#99a6b8"/>
+                <rect x="20" y="14" width="6" height="1" fill="#a8b4c4"/>
+                <rect x="25" y="13" width="2" height="1" fill="#b4c0cf"/>
+                <rect x="26" y="12" width="2" height="1" fill="#c2cedd"/>
+                <!-- Legs & boots (classic DSJ2 purple suit) -->
+                <rect x="10" y="11" width="4" height="1" fill="#5223a6"/>
+                <rect x="11" y="10" width="9" height="1" fill="#6b34c9"/>
+                <rect x="12" y="9" width="9" height="1" fill="#7740d9"/>
+                <rect x="11" y="8" width="10" height="1" fill="#5223a6"/>
+                <rect x="16" y="7" width="6" height="1" fill="#6b34c9"/>
+                <rect x="19" y="6" width="4" height="1" fill="#461b91"/>
+                <rect x="17" y="10" width="3" height="2" fill="#6b34c9"/>
+                <!-- Jacket / torso (white top + crimson-magenta underside) -->
+                <rect x="22" y="6" width="8" height="2" fill="#f3f5fc"/>
+                <rect x="21" y="7" width="9" height="2" fill="#e8ecf7"/>
+                <rect x="20" y="9" width="9" height="1" fill="#d9326a"/>
+                <rect x="21" y="10" width="7" height="1" fill="#c2255b"/>
+                <rect x="26" y="8" width="3" height="1" fill="#d9326a"/>
+                <rect x="29" y="7" width="1" height="3" fill="#f3f5fc"/>
+                <!-- Helmet / head (DSJ2 pixel bronze-brown) -->
+                <rect x="31" y="6" width="2" height="1" fill="#c97738"/>
+                <rect x="30" y="7" width="4" height="2" fill="#b86428"/>
+                <rect x="31" y="9" width="2" height="1" fill="#944b19"/>
+              </svg>
+              <span class="cta-label">Zagraj z nami!</span>
+            </a>
           </li>
         </ul>
       </nav>
@@ -1196,7 +1392,6 @@
       <section class="tab-section active" id="sec-wiadomosci">
         <div class="section-title-bar">
           <h2 class="section-title">NAJNOWSZE WIADOMOŚCI</h2>
-          <span style="font-size: 13px; font-weight: 600; color: var(--dsj-yellow-dim);">ARCHIWUM AKTUALIZACJI</span>
         </div>
 
         <div class="standings-snapshot">
@@ -1305,7 +1500,7 @@
             </div>
             <div class="news-card-actions">
               <button class="retro-btn retro-btn-primary" style="padding: 7px 12px; font-size: 12.5px;" onclick="openSeason8Comp(7)">
-                📊 PEŁNE WYNIKI KONKURSU #7 (9 OS.)
+                📊 PEŁNE WYNIKI KONKURSU #7
               </button>
               <a href="https://www.facebook.com/events/1670736847971650/?post_id=1743440437367957&view=permalink" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 12px; font-size: 12.5px;">
                 ↗ POST NA FB
@@ -1378,7 +1573,7 @@
             </div>
             <div class="news-card-actions">
               <button class="retro-btn retro-btn-primary" style="padding: 7px 12px; font-size: 12.5px;" onclick="openSeason8Comp(6)">
-                📊 PEŁNE WYNIKI KONKURSU #6 (7 OS.)
+                📊 PEŁNE WYNIKI KONKURSU #6
               </button>
               <a href="https://www.facebook.com/events/1670736847971650/?post_id=1736503294728338&view=permalink" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 12px; font-size: 12.5px;">
                 ↗ POST NA FB
@@ -1452,7 +1647,7 @@
             </div>
             <div class="news-card-actions">
               <button class="retro-btn retro-btn-primary" style="padding: 7px 12px; font-size: 12.5px;" onclick="openSeason8Comp(5)">
-                📊 PEŁNE WYNIKI KONKURSU #5 (14 OS.)
+                📊 PEŁNE WYNIKI KONKURSU #5
               </button>
               <a href="https://www.facebook.com/events/1670736847971650/?post_id=1732760338435967&view=permalink" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 12px; font-size: 12.5px;">
                 ↗ POST NA FB
@@ -1525,7 +1720,7 @@
             </div>
             <div class="news-card-actions">
               <button class="retro-btn retro-btn-primary" style="padding: 7px 12px; font-size: 12.5px;" onclick="openSeason8Comp(4)">
-                📊 PEŁNE WYNIKI KONKURSU #4 (10 OS.)
+                📊 PEŁNE WYNIKI KONKURSU #4
               </button>
               <a href="https://www.facebook.com/events/1670736847971650/?post_id=1721213642923970&view=permalink" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 12px; font-size: 12.5px;">
                 ↗ POST NA FB
@@ -1599,7 +1794,7 @@
             </div>
             <div class="news-card-actions">
               <button class="retro-btn retro-btn-primary" style="padding: 7px 12px; font-size: 12.5px;" onclick="openSeason8Comp(3)">
-                📊 PEŁNE WYNIKI KONKURSU #3 (15 OS.)
+                📊 PEŁNE WYNIKI KONKURSU #3
               </button>
               <a href="https://www.facebook.com/events/1670736847971650/?post_id=1717900043255330&view=permalink" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 12px; font-size: 12.5px;">
                 ↗ POST NA FB
@@ -1674,7 +1869,7 @@
             </div>
             <div class="news-card-actions">
               <button class="retro-btn retro-btn-primary" style="padding: 7px 12px; font-size: 12.5px;" onclick="openSeason8Comp(2)">
-                📊 PEŁNE WYNIKI KONKURSU #2 (16 OS.)
+                📊 PEŁNE WYNIKI KONKURSU #2
               </button>
               <a href="https://www.facebook.com/pomysldsj2poznan/posts/pfbid05gJ529wqbnk19Uq3R2hN5UQ2QctL8YCnJd7oXP4cgCLZa6NsLjVz6YnnydnaKjhNl" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 12px; font-size: 12.5px;">
                 ↗ POST NA FB
@@ -1749,7 +1944,7 @@
             </div>
             <div class="news-card-actions">
               <button class="retro-btn retro-btn-primary" style="padding: 7px 12px; font-size: 12.5px;" onclick="openSeason8Comp(1)">
-                📊 PEŁNE WYNIKI KONKURSU #1 (16 OS.)
+                📊 PEŁNE WYNIKI KONKURSU #1
               </button>
               <a href="https://www.facebook.com/pomysldsj2poznan/posts/pfbid0ogLRrs4fpFgNsp1G2bGB2zquVUtKWNvYNSCXfQXLYkQyDdJ6HDzf5rKAjk9KHe63l" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 12px; font-size: 12.5px;">
                 ↗ POST NA FB
@@ -1793,28 +1988,12 @@
           <span id="active-hill-badge" style="font-size: 13px; font-weight: 700; color: var(--dsj-cyan);">7/19 KONKURSÓW · STAN NA 19.12.2026</span>
         </div>
 
-        <!-- Filter bar -->
-        <div class="results-controls">
-          <!-- Main Tournament Category Selector -->
-          <div class="category-filter-group" id="category-controls">
-            <button class="category-btn active" data-cat="liga" onclick="selectCategory('liga')">🏆 LIGA NTWDSJ2.1</button>
-            <button class="category-btn" data-cat="lgp" onclick="selectCategory('lgp')">☀️ LETNIE GRAND PRIX</button>
-            <button class="category-btn" data-cat="maraton" onclick="selectCategory('maraton')">🏃 MARATON</button>
-            <button class="category-btn" data-cat="wszechczasow" onclick="selectCategory('wszechczasow')">👑 TABELA WSZECHCZASÓW</button>
+        <!-- Selected Season Competitions & Search -->
+        <div class="wyniki-toolbar">
+          <div class="comp-controls-bar" id="comp-controls">
+            <!-- Dynamically populated by updateCompControlsBar() -->
           </div>
-
-          <!-- Secondary Sub-selector for Editions / Seasons -->
-          <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; width: 100%;">
-            <div class="season-sub-filter-group" id="tournament-sub-controls">
-              <!-- Dynamically populated by updateFilterButtonsUI() -->
-            </div>
-            <input type="text" class="search-input" id="jumper-search" placeholder="SZUKAJ SKOCZKA..." oninput="filterJumpers()">
-          </div>
-        </div>
-
-        <!-- Competition Filter Controls (pill buttons for individual events) -->
-        <div class="comp-controls-bar" id="comp-controls">
-          <!-- Dynamically populated by updateCompControlsBar() -->
+          <input type="text" class="search-input" id="jumper-search" placeholder="SZUKAJ SKOCZKA..." oninput="filterJumpers()">
         </div>
 
         <!-- Dynamic Results Display Area -->
@@ -2340,7 +2519,7 @@ const season2526Data = dsjTournaments.season2526;
       if (currentCategory === 'liga') {
         const seasons = [
           { id: '2026/2027', label: 'Sezon #8 (2026/2027) [BIEŻĄCY]' },
-          { id: '2025/2026', label: 'Sezon #7 (2025/2026) [OFICJALNY]' },
+          { id: '2025/2026', label: 'Sezon #7 (2025/2026)' },
           { id: '2024/2025', label: 'Sezon #6 (2024/2025)' },
           { id: 'sezon_5', label: 'Sezon #5 (2023/2024)' },
           { id: 'sezon_4', label: 'Sezon #4 (2022/2023)' },
