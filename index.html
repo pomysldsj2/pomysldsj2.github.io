@@ -6,11 +6,11 @@
   <title>Pomysł Poznań - Baza Wyników DSJ2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --dsj-yellow: #dfd445;
-      --dsj-yellow-dim: #9e952e;
+      --dsj-yellow-dim: #d2c86c;
       --dsj-yellow-bright: #ffeb3b;
       --dsj-gold: #ffd700;
       --dsj-silver: #e2e8f0;
@@ -39,7 +39,8 @@
       background-position: center top;
       background-attachment: fixed;
       color: var(--dsj-yellow);
-      font-family: 'Press Start 2P', monospace;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 500;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -89,20 +90,20 @@
     .brand-badge {
       background: var(--dsj-yellow);
       color: #000;
-      font-size: clamp(10px, 1.2vw, 13px);
+      font-size: clamp(14.2px, 1.66vw, 17.9px);
       padding: 6px 8px;
       font-weight: bold;
       letter-spacing: 1px;
     }
 
     .brand-title {
-      font-size: clamp(12px, 1.7vw, 20px);
+      font-size: clamp(17px, 2.35vw, 26.4px);
       text-shadow: 2px 2px 0 #000;
       letter-spacing: 0.5px;
     }
 
     .header-quick-info {
-      font-size: clamp(7.5px, 0.9vw, 10px);
+      font-size: clamp(12px, 1.24vw, 14.2px);
       color: var(--dsj-cyan);
     }
 
@@ -134,7 +135,7 @@
       padding: 14px clamp(12px, 2vw, 24px);
       color: var(--dsj-yellow);
       text-decoration: none;
-      font-size: clamp(9px, 1.1vw, 13px);
+      font-size: clamp(13px, 1.52vw, 17.9px);
       letter-spacing: 0.5px;
       border-right: 2px solid var(--dsj-border-dim);
       background: transparent;
@@ -154,7 +155,7 @@
     }
 
     .nav-arrow {
-      font-size: 8px;
+      font-size: 12px;
       color: var(--dsj-yellow-dim);
     }
 
@@ -182,7 +183,7 @@
       padding: 10px 16px;
       color: var(--dsj-yellow);
       text-decoration: none;
-      font-size: clamp(8px, 1vw, 11px);
+      font-size: clamp(12px, 1.38vw, 15.6px);
       border-bottom: 1px solid var(--dsj-border-dim);
       transition: background 0.1s ease;
     }
@@ -193,7 +194,7 @@
     }
 
     .dropdown-badge {
-      font-size: 8px;
+      font-size: 12px;
       background: var(--dsj-cyan);
       color: #000;
       padding: 2px 4px;
@@ -214,12 +215,12 @@
 
     .hero-tag {
       color: var(--dsj-cyan);
-      font-size: clamp(8px, 1vw, 11px);
+      font-size: clamp(12px, 1.38vw, 15.6px);
       letter-spacing: 1px;
     }
 
     .hero-headline {
-      font-size: clamp(14px, 2.2vw, 24px);
+      font-size: clamp(19.3px, 3.04vw, 31.7px);
       line-height: 1.4;
       color: var(--dsj-white);
       text-shadow: 2px 2px 0 #000;
@@ -239,7 +240,7 @@
     }
 
     .stat-pill {
-      font-size: clamp(8px, 1vw, 11px);
+      font-size: clamp(12px, 1.38vw, 15.6px);
       color: var(--dsj-yellow-dim);
     }
 
@@ -275,7 +276,7 @@
     }
 
     .section-title {
-      font-size: clamp(11px, 1.4vw, 16px);
+      font-size: clamp(15.6px, 1.93vw, 22.1px);
       letter-spacing: 0.5px;
       color: var(--dsj-white);
     }
@@ -298,20 +299,20 @@
     }
 
     .news-meta {
-      font-size: 8px;
+      font-size: 12px;
       color: var(--dsj-cyan);
       display: flex;
       justify-content: space-between;
     }
 
     .news-heading {
-      font-size: clamp(9px, 1.1vw, 13px);
+      font-size: clamp(13px, 1.52vw, 17.9px);
       color: var(--dsj-yellow-bright);
       line-height: 1.4;
     }
 
     .news-snippet {
-      font-size: clamp(7.5px, 0.95vw, 10.5px);
+      font-size: clamp(12px, 1.31vw, 14.9px);
       color: var(--dsj-yellow-dim);
       line-height: 1.6;
     }
@@ -336,7 +337,7 @@
     }
 
     .filter-label {
-      font-size: clamp(8px, 1vw, 11px);
+      font-size: clamp(12px, 1.38vw, 15.6px);
       color: var(--dsj-yellow-dim);
       margin-right: 4px;
     }
@@ -346,7 +347,7 @@
       border: 1px solid var(--dsj-border-dim);
       color: var(--dsj-yellow);
       font-family: inherit;
-      font-size: clamp(7.5px, 0.9vw, 10.5px);
+      font-size: clamp(12px, 1.24vw, 14.9px);
       padding: 6px 10px;
       cursor: pointer;
       transition: all 0.1s ease;
@@ -363,7 +364,7 @@
       border: 1px solid var(--dsj-border-dim);
       color: var(--dsj-white);
       font-family: inherit;
-      font-size: clamp(7.5px, 0.9vw, 10.5px);
+      font-size: clamp(12px, 1.24vw, 14.9px);
       padding: 8px 12px;
       width: clamp(180px, 20vw, 260px);
     }
@@ -389,7 +390,7 @@
       border: 1px solid var(--dsj-border-dim);
       color: var(--dsj-yellow-dim);
       font-family: inherit;
-      font-size: clamp(7px, 0.85vw, 9.5px);
+      font-size: clamp(12px, 1.17vw, 13.5px);
       padding: 5px 8px;
       cursor: pointer;
       transition: all 0.1s ease;
@@ -424,7 +425,7 @@
     .retro-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: clamp(8px, 1.1vw, 12px);
+      font-size: clamp(12px, 1.52vw, 17px);
       min-width: 620px;
     }
 
@@ -497,13 +498,13 @@
     }
 
     .comp-card-title {
-      font-size: clamp(10px, 1.2vw, 14px);
+      font-size: clamp(14.2px, 1.66vw, 19.3px);
       color: var(--dsj-yellow);
       letter-spacing: 0.5px;
     }
 
     .comp-card-date {
-      font-size: clamp(8px, 0.9vw, 11px);
+      font-size: clamp(12px, 1.24vw, 15.6px);
       color: var(--dsj-cyan);
     }
 
@@ -512,14 +513,14 @@
       border: 2px solid var(--dsj-cyan);
       color: var(--dsj-cyan);
       padding: 10px 14px;
-      font-size: clamp(8px, 0.95vw, 11px);
+      font-size: clamp(12px, 1.31vw, 15.6px);
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
     .hills-title {
-      font-size: clamp(8.5px, 1vw, 11.5px);
+      font-size: clamp(12.3px, 1.38vw, 16.3px);
       color: var(--dsj-yellow-dim);
       padding: 4px 8px;
       letter-spacing: 0.5px;
@@ -545,12 +546,12 @@
     }
 
     .trivia-title {
-      font-size: clamp(10px, 1.2vw, 14px);
+      font-size: clamp(14.2px, 1.66vw, 19.3px);
       color: var(--dsj-white);
     }
 
     .trivia-desc {
-      font-size: clamp(8px, 1vw, 11px);
+      font-size: clamp(12px, 1.38vw, 15.6px);
       color: var(--dsj-yellow-dim);
       line-height: 1.7;
     }
@@ -580,14 +581,14 @@
     }
 
     .skarb-doc-title {
-      font-size: clamp(12px, 1.6vw, 18px);
+      font-size: clamp(17px, 2.21vw, 23.8px);
       color: var(--dsj-white);
       line-height: 1.4;
       text-shadow: 1px 1px 0 #000;
     }
 
     .skarb-doc-description {
-      font-size: clamp(8px, 1vw, 11px);
+      font-size: clamp(12px, 1.38vw, 15.6px);
       color: var(--dsj-yellow-dim);
       line-height: 1.8;
     }
@@ -607,7 +608,7 @@
       justify-content: center;
       gap: 10px;
       font-family: inherit;
-      font-size: clamp(8px, 0.95vw, 11px);
+      font-size: clamp(12px, 1.31vw, 15.6px);
       padding: 12px 18px;
       text-decoration: none;
       cursor: pointer;
@@ -665,7 +666,7 @@
     }
 
     .skarb-feature-item {
-      font-size: clamp(8px, 0.95vw, 11px);
+      font-size: clamp(12px, 1.31vw, 15.6px);
       color: var(--dsj-yellow-dim);
       line-height: 1.6;
     }
@@ -688,14 +689,14 @@
       background: rgba(8, 11, 15, 0.98);
       border-bottom: 2px solid var(--dsj-border-dim);
       padding: 12px 18px;
-      font-size: clamp(8px, 0.9vw, 10.5px);
+      font-size: clamp(12px, 1.24vw, 14.9px);
       color: var(--dsj-cyan);
     }
 
     .pdf-header-download {
       color: var(--dsj-yellow);
       text-decoration: none;
-      font-size: clamp(7.5px, 0.85vw, 10px);
+      font-size: clamp(12px, 1.17vw, 14.2px);
       transition: color 0.15s ease;
     }
 
@@ -720,7 +721,7 @@
       align-items: center;
       gap: 16px;
       color: var(--dsj-yellow-dim);
-      font-size: clamp(8px, 1vw, 11px);
+      font-size: clamp(12px, 1.38vw, 15.6px);
     }
 
     /* Site Footer */
@@ -730,7 +731,7 @@
       border: 3px solid var(--dsj-panel-border);
       padding: 18px 20px;
       text-align: center;
-      font-size: clamp(8.5px, 1.1vw, 12px);
+      font-size: clamp(12.3px, 1.52vw, 17px);
       color: var(--dsj-yellow);
       letter-spacing: 1px;
     }
@@ -752,7 +753,7 @@
       border: 2px solid var(--dsj-border-dim);
       color: var(--dsj-yellow);
       font-family: inherit;
-      font-size: clamp(8px, 0.95vw, 11px);
+      font-size: clamp(12px, 1.31vw, 15.6px);
       padding: 8px 12px;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -778,7 +779,7 @@
 
     .maraton-table td, .maraton-table th {
       padding: 7px 9px;
-      font-size: clamp(7px, 0.82vw, 10px);
+      font-size: clamp(12px, 1.13vw, 14.2px);
       text-align: center;
     }
     .maraton-table td.name-cell, .maraton-table th.name-cell {
@@ -837,12 +838,12 @@
       gap: 10px;
     }
     .snapshot-title {
-      font-size: clamp(10px, 1.2vw, 14px);
+      font-size: clamp(14.2px, 1.66vw, 19.3px);
       color: var(--dsj-yellow-bright);
       letter-spacing: 0.5px;
     }
     .snapshot-sub {
-      font-size: clamp(7.5px, 0.9vw, 10px);
+      font-size: clamp(12px, 1.24vw, 14.2px);
       color: var(--dsj-cyan);
     }
     .snapshot-top5 {
@@ -861,9 +862,9 @@
     .snap-pill.gold { border-color: var(--dsj-gold); background: rgba(255, 215, 0, 0.10); }
     .snap-pill.silver { border-color: var(--dsj-silver); background: rgba(226, 232, 240, 0.08); }
     .snap-pill.bronze { border-color: var(--dsj-bronze); background: rgba(205, 127, 50, 0.10); }
-    .snap-rank { font-size: 8px; color: var(--dsj-cyan); }
-    .snap-name { font-size: clamp(8.5px, 1vw, 11px); color: var(--dsj-white); font-weight: bold; }
-    .snap-pts { font-size: clamp(8px, 0.95vw, 10.5px); color: var(--dsj-yellow-bright); }
+    .snap-rank { font-size: 12px; color: var(--dsj-cyan); }
+    .snap-name { font-size: clamp(12.3px, 1.38vw, 15.6px); color: var(--dsj-white); font-weight: bold; }
+    .snap-pts { font-size: clamp(12px, 1.31vw, 14.9px); color: var(--dsj-yellow-bright); }
 
     .news-grid.season8-grid {
       grid-template-columns: 1fr;
@@ -882,7 +883,7 @@
       margin: 2px 0 4px;
     }
     .podium-chip {
-      font-size: clamp(7px, 0.8vw, 9px);
+      font-size: clamp(12px, 1.1vw, 13px);
       padding: 5px 8px;
       border: 1px solid var(--dsj-border-dim);
       background: rgba(0, 0, 0, 0.45);
@@ -901,7 +902,7 @@
     }
     .fb-caption-box p {
       margin: 0;
-      font-size: clamp(7.5px, 0.92vw, 10px);
+      font-size: clamp(12px, 1.27vw, 14.2px);
       color: var(--dsj-yellow-dim);
       line-height: 1.65;
     }
@@ -929,7 +930,7 @@
       border-right: 1px solid var(--dsj-border-dim);
       border-bottom: 1px solid var(--dsj-border-dim);
       padding: 12px 14px;
-      font-size: clamp(7.5px, 0.9vw, 10px);
+      font-size: clamp(12px, 1.24vw, 14.2px);
       color: var(--dsj-yellow-dim);
       line-height: 1.65;
       display: flex;
@@ -937,7 +938,7 @@
       gap: 6px;
     }
     .standings-note {
-      font-size: clamp(7px, 0.85vw, 9.5px);
+      font-size: clamp(12px, 1.17vw, 13.5px);
       color: var(--dsj-yellow-dim);
       padding: 8px 12px;
       background: rgba(0, 0, 0, 0.4);
@@ -945,7 +946,44 @@
       line-height: 1.6;
     }
 
-  </style>
+  
+    /* Chakra Petch Arcade-Sport Polish */
+    .brand-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .header-quick-info,
+    .nav-link,
+    .section-title,
+    .comp-card-title,
+    .snapshot-title,
+    .retro-btn,
+    .category-btn,
+    .season-btn,
+    .comp-btn,
+    .retro-table th,
+    .news-heading,
+    .podium-chip,
+    .snap-rank,
+    .snap-name,
+    .snap-pts,
+    .news-meta {
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .nav-link { text-transform: uppercase; }
+    .retro-table td { font-weight: 600; }
+    .fb-caption-box p,
+    .comp-fb-quote p,
+    .news-snippet,
+    .trivia-desc,
+    .skarb-doc-description,
+    .standings-note {
+      font-weight: 500;
+      line-height: 1.6;
+    }
+</style>
 </head>
 <body>
 
@@ -1008,7 +1046,7 @@
       <section class="tab-section active" id="sec-wiadomosci">
         <div class="section-title-bar">
           <h2 class="section-title">NAJNOWSZE WIADOMOŚCI</h2>
-          <span style="font-size: 10px; color: var(--dsj-yellow-dim);">ARCHIWUM AKTUALIZACJI</span>
+          <span style="font-size: 13px; font-weight: 600; color: var(--dsj-yellow-dim);">ARCHIWUM AKTUALIZACJI</span>
         </div>
 
         <div class="standings-snapshot">
@@ -1017,7 +1055,7 @@
               <div class="snapshot-title">🏆 KLASYFIKACJA GENERALNA SEZONU #8 (2026/2027) — TOP 5</div>
               <div class="snapshot-sub">STAN NA 19.12.2026 · PO 7 Z 19 KONKURSÓW (TOP14*) · 29 SKLASYFIKOWANYCH ZAWODNIKÓW</div>
             </div>
-            <button class="retro-btn retro-btn-primary" style="padding: 8px 12px; font-size: 8px;" onclick="openSeason8Comp('general')">
+            <button class="retro-btn retro-btn-primary" style="padding: 8px 14px; font-size: 13px;" onclick="openSeason8Comp('general')">
               📊 PEŁNA KLASYFIKACJA GENERALNA #8
             </button>
           </div>
@@ -1069,10 +1107,10 @@
               <p>Do zobaczenia w przyszły wtorek na ostatnich zawodach w tym roku, a potem wracamy po Nowym Roku! Bawimy się!</p>
             </div>
             <div class="news-card-actions">
-              <button class="retro-btn retro-btn-primary" style="padding: 7px 10px; font-size: 8px;" onclick="openSeason8Comp(7)">
+              <button class="retro-btn retro-btn-primary" style="padding: 7px 12px; font-size: 12.5px;" onclick="openSeason8Comp(7)">
                 📊 WYNIKI KONKURSU #7 (9 OS.)
               </button>
-              <a href="https://www.facebook.com/events/1670736847971650/?post_id=1743440437367957&view=permalink" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 10px; font-size: 8px;">
+              <a href="https://www.facebook.com/events/1670736847971650/?post_id=1743440437367957&view=permalink" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 12px; font-size: 12.5px;">
                 ↗ POST NA FB
               </a>
             </div>
@@ -1095,10 +1133,10 @@
               <p>Do zobaczenia w przyszły wtorek! Bawimy się!</p>
             </div>
             <div class="news-card-actions">
-              <button class="retro-btn retro-btn-primary" style="padding: 7px 10px; font-size: 8px;" onclick="openSeason8Comp(6)">
+              <button class="retro-btn retro-btn-primary" style="padding: 7px 12px; font-size: 12.5px;" onclick="openSeason8Comp(6)">
                 📊 WYNIKI KONKURSU #6 (7 OS.)
               </button>
-              <a href="https://www.facebook.com/events/1670736847971650/?post_id=1736503294728338&view=permalink" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 10px; font-size: 8px;">
+              <a href="https://www.facebook.com/events/1670736847971650/?post_id=1736503294728338&view=permalink" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 12px; font-size: 12.5px;">
                 ↗ POST NA FB
               </a>
             </div>
@@ -1122,10 +1160,10 @@
               <p>Do zobaczenia w przyszły wtorek! Bawimy się!</p>
             </div>
             <div class="news-card-actions">
-              <button class="retro-btn retro-btn-primary" style="padding: 7px 10px; font-size: 8px;" onclick="openSeason8Comp(5)">
+              <button class="retro-btn retro-btn-primary" style="padding: 7px 12px; font-size: 12.5px;" onclick="openSeason8Comp(5)">
                 📊 WYNIKI KONKURSU #5 (14 OS.)
               </button>
-              <a href="https://www.facebook.com/events/1670736847971650/?post_id=1732760338435967&view=permalink" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 10px; font-size: 8px;">
+              <a href="https://www.facebook.com/events/1670736847971650/?post_id=1732760338435967&view=permalink" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 12px; font-size: 12.5px;">
                 ↗ POST NA FB
               </a>
             </div>
@@ -1148,10 +1186,10 @@
               <p>Do zobaczenia w przyszły wtorek! Bawimy się!</p>
             </div>
             <div class="news-card-actions">
-              <button class="retro-btn retro-btn-primary" style="padding: 7px 10px; font-size: 8px;" onclick="openSeason8Comp(4)">
+              <button class="retro-btn retro-btn-primary" style="padding: 7px 12px; font-size: 12.5px;" onclick="openSeason8Comp(4)">
                 📊 WYNIKI KONKURSU #4 (10 OS.)
               </button>
-              <a href="https://www.facebook.com/events/1670736847971650/?post_id=1721213642923970&view=permalink" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 10px; font-size: 8px;">
+              <a href="https://www.facebook.com/events/1670736847971650/?post_id=1721213642923970&view=permalink" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 12px; font-size: 12.5px;">
                 ↗ POST NA FB
               </a>
             </div>
@@ -1175,10 +1213,10 @@
               <p>Do zobaczenia w przyszły wtorek! Bawimy się!</p>
             </div>
             <div class="news-card-actions">
-              <button class="retro-btn retro-btn-primary" style="padding: 7px 10px; font-size: 8px;" onclick="openSeason8Comp(3)">
+              <button class="retro-btn retro-btn-primary" style="padding: 7px 12px; font-size: 12.5px;" onclick="openSeason8Comp(3)">
                 📊 WYNIKI KONKURSU #3 (15 OS.)
               </button>
-              <a href="https://www.facebook.com/events/1670736847971650/?post_id=1717900043255330&view=permalink" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 10px; font-size: 8px;">
+              <a href="https://www.facebook.com/events/1670736847971650/?post_id=1717900043255330&view=permalink" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 12px; font-size: 12.5px;">
                 ↗ POST NA FB
               </a>
             </div>
@@ -1203,10 +1241,10 @@
               <p>Do zobaczenia w przyszły wtorek! Bawimy się!</p>
             </div>
             <div class="news-card-actions">
-              <button class="retro-btn retro-btn-primary" style="padding: 7px 10px; font-size: 8px;" onclick="openSeason8Comp(2)">
+              <button class="retro-btn retro-btn-primary" style="padding: 7px 12px; font-size: 12.5px;" onclick="openSeason8Comp(2)">
                 📊 WYNIKI KONKURSU #2 (16 OS.)
               </button>
-              <a href="https://www.facebook.com/pomysldsj2poznan/posts/pfbid05gJ529wqbnk19Uq3R2hN5UQ2QctL8YCnJd7oXP4cgCLZa6NsLjVz6YnnydnaKjhNl" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 10px; font-size: 8px;">
+              <a href="https://www.facebook.com/pomysldsj2poznan/posts/pfbid05gJ529wqbnk19Uq3R2hN5UQ2QctL8YCnJd7oXP4cgCLZa6NsLjVz6YnnydnaKjhNl" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 12px; font-size: 12.5px;">
                 ↗ POST NA FB
               </a>
             </div>
@@ -1231,10 +1269,10 @@
               <p>Do zobaczenia w przyszły wtorek! Bawimy się!</p>
             </div>
             <div class="news-card-actions">
-              <button class="retro-btn retro-btn-primary" style="padding: 7px 10px; font-size: 8px;" onclick="openSeason8Comp(1)">
+              <button class="retro-btn retro-btn-primary" style="padding: 7px 12px; font-size: 12.5px;" onclick="openSeason8Comp(1)">
                 📊 WYNIKI KONKURSU #1 (16 OS.)
               </button>
-              <a href="https://www.facebook.com/pomysldsj2poznan/posts/pfbid0ogLRrs4fpFgNsp1G2bGB2zquVUtKWNvYNSCXfQXLYkQyDdJ6HDzf5rKAjk9KHe63l" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 10px; font-size: 8px;">
+              <a href="https://www.facebook.com/pomysldsj2poznan/posts/pfbid0ogLRrs4fpFgNsp1G2bGB2zquVUtKWNvYNSCXfQXLYkQyDdJ6HDzf5rKAjk9KHe63l" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 12px; font-size: 12.5px;">
                 ↗ POST NA FB
               </a>
             </div>
@@ -1245,20 +1283,20 @@
               <span style="color: var(--dsj-yellow-bright);">🔥 02 LIS 2026</span>
               <span>NTWDSJ2.1 #8</span>
             </div>
-            <h3 class="news-heading" style="color: var(--dsj-white); font-size: clamp(10px, 1.25vw, 15px);">
+            <h3 class="news-heading" style="color: var(--dsj-white); font-size: clamp(15px, 1.8vw, 21px);">
               Największy Turniej w DSJ2.1. na świecie! #8 – Start nowego sezonu!
             </h3>
             <p class="news-snippet">
               Oficjalne rozpoczęcie 8. edycji poznańskiej ligi Deluxe Ski Jump 2.1! Rywalizacja rusza we wtorek, <strong>3 listopada 2026 r.</strong> w pubie <strong>3ecia Strona Baru</strong> (ul. Garbary 65, Poznań).
             </p>
-            <div style="font-size: clamp(7.5px, 0.9vw, 10px); color: var(--dsj-yellow-dim); line-height: 1.6; display: flex; flex-direction: column; gap: 4px; margin-top: 6px;">
+            <div style="font-size: clamp(12.5px, 1.25vw, 14.5px); color: var(--dsj-yellow-dim); line-height: 1.6; display: flex; flex-direction: column; gap: 4px; margin-top: 6px;">
               <span>📅 <strong>Czas trwania:</strong> Listopad 2026 – 23 marca 2027 (cotygodniowe wtorki)</span>
               <span>🏆 <strong>Format ligi:</strong> 19 konkursów PŚ (wliczane 14 najlepszych występów)</span>
               <span>🦅 <strong>Turnieje specjalne:</strong> Turniej Czterech Skoczni, Mistrzostwa Świata, Polish Tour</span>
               <span>⏰ <strong>Harmonogram wtorkowy:</strong> 19:00 trening | 19:30 zapisy i losowanie | 20:00 start</span>
             </div>
             <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
-              <a href="https://www.facebook.com/events/1670736847971650/1670736851304983/?post_id=1695033368875331&view=permalink" target="_blank" rel="noopener noreferrer" class="retro-btn retro-btn-primary" style="padding: 8px 12px; font-size: 8px;">
+              <a href="https://www.facebook.com/events/1670736847971650/1670736851304983/?post_id=1695033368875331&view=permalink" target="_blank" rel="noopener noreferrer" class="retro-btn retro-btn-primary" style="padding: 8px 14px; font-size: 13px;">
                 ↗ WYDARZENIE NA FACEBOOKU
               </a>
             </div>
@@ -1271,7 +1309,7 @@
       <section class="tab-section" id="sec-wyniki">
         <div class="section-title-bar">
           <h2 class="section-title">TABELA WYNIKÓW: <span id="active-season-title">SEZON 2026/2027 (#8)</span></h2>
-          <span id="active-hill-badge" style="font-size: 10px; color: var(--dsj-cyan);">7/19 KONKURSÓW · STAN NA 19.12.2026</span>
+          <span id="active-hill-badge" style="font-size: 13px; font-weight: 700; color: var(--dsj-cyan);">7/19 KONKURSÓW · STAN NA 19.12.2026</span>
         </div>
 
         <!-- Filter bar -->
@@ -1308,7 +1346,7 @@
       <section class="tab-section" id="sec-rekordy">
         <div class="section-title-bar">
           <h2 class="section-title">OFICJALNE REKORDY SKOCZNI</h2>
-          <span style="font-size: 10px; color: var(--dsj-cyan);">DSJ2 HALL OF FAME (37 SKOCZNI)</span>
+          <span style="font-size: 13px; font-weight: 700; color: var(--dsj-cyan);">DSJ2 HALL OF FAME (37 SKOCZNI)</span>
         </div>
 
         <div class="scoreboard-table-wrap">
@@ -1591,7 +1629,7 @@
       <section class="tab-section" id="sec-skarb-kibica">
         <div class="section-title-bar">
           <h2 class="section-title">SKARB KIBICA 2023–2024</h2>
-          <span style="font-size: 10px; color: var(--dsj-cyan);">KOMPENDIUM WIEDZY O TURNIEJU</span>
+          <span style="font-size: 13px; font-weight: 700; color: var(--dsj-cyan);">KOMPENDIUM WIEDZY O TURNIEJU</span>
         </div>
 
         <!-- Document Overview Card -->
@@ -1654,7 +1692,7 @@
       <section class="tab-section" id="sec-ciekawostki">
         <div class="section-title-bar">
           <h2 class="section-title">CIEKAWOSTKI O DELUXE SKI JUMP 2</h2>
-          <span style="font-size: 10px; color: var(--dsj-yellow-dim);">HISTORIA & MECHANIKA</span>
+          <span style="font-size: 13px; font-weight: 600; color: var(--dsj-yellow-dim);">HISTORIA & MECHANIKA</span>
         </div>
 
         <div class="trivia-list">
