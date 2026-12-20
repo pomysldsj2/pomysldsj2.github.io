@@ -6,7 +6,7 @@
   <title>Pomysł Poznań - Baza Wyników DSJ2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
     :root {
       --dsj-yellow: #dfd445;
@@ -949,9 +949,11 @@
   
     /* Chakra Petch Arcade-Sport Polish */
     .brand-title {
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(12px, 1.7vw, 20px);
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0.5px;
     }
     .header-quick-info,
     .nav-link,
@@ -983,7 +985,155 @@
       font-weight: 500;
       line-height: 1.6;
     }
-</style>
+
+    /* Podium + Competition Summary Mockup Styles */
+    .comp-news-showcase {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.9fr);
+      gap: 14px;
+      align-items: stretch;
+      margin: 4px 0 6px;
+    }
+
+    .podium-stage {
+      background: linear-gradient(180deg, rgba(8, 12, 18, 0.85) 0%, rgba(16, 22, 32, 0.95) 100%);
+      border: 1px solid var(--dsj-border-dim);
+      padding: 14px 12px 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .podium-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .podium-player {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      width: 100%;
+    }
+
+    .podium-medal {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .podium-name {
+      font-size: clamp(12.5px, 1.25vw, 15px);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+    .podium-slot.place-1 .podium-name { color: var(--dsj-gold); text-shadow: 0 0 10px rgba(255, 215, 0, 0.45); }
+    .podium-slot.place-2 .podium-name { color: var(--dsj-silver); }
+    .podium-slot.place-3 .podium-name { color: var(--dsj-bronze); }
+
+    .podium-pts {
+      font-size: clamp(12px, 1.1vw, 14px);
+      font-weight: 700;
+      color: var(--dsj-white);
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 2px 8px;
+    }
+    .podium-slot.place-1 .podium-pts {
+      border-color: rgba(255, 215, 0, 0.6);
+      color: var(--dsj-yellow-bright);
+    }
+
+    .podium-pedestal {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      border-top: 3px solid;
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 4px;
+    }
+    .podium-slot.place-1 .podium-pedestal {
+      min-height: 68px;
+      background: linear-gradient(180deg, rgba(255, 215, 0, 0.28) 0%, rgba(255, 215, 0, 0.08) 100%);
+      border-top-color: var(--dsj-gold);
+      color: var(--dsj-gold);
+      font-size: 24px;
+    }
+    .podium-slot.place-2 .podium-pedestal {
+      min-height: 50px;
+      background: linear-gradient(180deg, rgba(226, 232, 240, 0.24) 0%, rgba(226, 232, 240, 0.06) 100%);
+      border-top-color: var(--dsj-silver);
+      color: var(--dsj-silver);
+      font-size: 20px;
+    }
+    .podium-slot.place-3 .podium-pedestal {
+      min-height: 38px;
+      background: linear-gradient(180deg, rgba(226, 135, 67, 0.26) 0%, rgba(226, 135, 67, 0.07) 100%);
+      border-top-color: var(--dsj-bronze);
+      color: var(--dsj-bronze);
+      font-size: 18px;
+    }
+
+    .comp-summary-box {
+      background: rgba(8, 12, 18, 0.88);
+      border: 1px solid var(--dsj-border-dim);
+      border-left: 3px solid var(--dsj-yellow);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .summary-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--dsj-cyan);
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(92, 251, 251, 0.2);
+      padding-bottom: 5px;
+    }
+    .summary-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 13.5px;
+      border-bottom: 1px dashed rgba(223, 212, 69, 0.15);
+      padding-bottom: 4px;
+    }
+    .summary-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .summary-key { color: var(--dsj-yellow-dim); font-weight: 600; white-space: nowrap; }
+    .summary-val { color: var(--dsj-white); font-weight: 700; text-align: right; }
+    .summary-val.accent { color: var(--dsj-yellow-bright); }
+    .summary-val.cyan { color: var(--dsj-cyan); }
+
+    @media (max-width: 780px) {
+      .comp-news-showcase {
+        grid-template-columns: 1fr;
+      }
+      .podium-stage {
+        padding: 12px 8px 0;
+        gap: 6px;
+      }
+    }
+
+  </style>
 </head>
 <body>
 
@@ -1089,17 +1239,64 @@
         </div>
 
         <div class="news-grid season8-grid">
-          <article class="news-card comp-news latest">
+                    <article class="news-card comp-news latest">
             <div class="news-meta">
-              <span style="color: var(--dsj-cyan);">🔥 17 GRU 2026 (KONKURS: 15.12.2026)</span>
+              <span style="color: var(--dsj-cyan);">🔥 17 GRU 2026</span>
               <span>NTWDSJ2.1 #8 · KONKURS #7</span>
             </div>
             <h3 class="news-heading">Zawody #7: Andrzej wygrywa o 4 punkty! Pierwsze podium w karierze dla Michauu!</h3>
-            <div class="news-podium">
-              <span class="podium-chip p1">🥇 1. ANDRZEJ (875)</span>
-              <span class="podium-chip p2">🥈 2. MICHAUU (871)</span>
-              <span class="podium-chip p3">🥉 3. ADAM MAŁYSZ (755)</span>
+
+            <div class="comp-news-showcase">
+              <div class="podium-stage" aria-label="Podium konkursu #7">
+                <div class="podium-slot place-2">
+                  <div class="podium-player">
+                    <span class="podium-medal">🥈</span>
+                    <span class="podium-name">MICHAUU</span>
+                    <span class="podium-pts">871 PKT</span>
+                  </div>
+                  <div class="podium-pedestal">2</div>
+                </div>
+                <div class="podium-slot place-1">
+                  <div class="podium-player">
+                    <span class="podium-medal">🥇</span>
+                    <span class="podium-name">ANDRZEJ</span>
+                    <span class="podium-pts">875 PKT</span>
+                  </div>
+                  <div class="podium-pedestal">1</div>
+                </div>
+                <div class="podium-slot place-3">
+                  <div class="podium-player">
+                    <span class="podium-medal">🥉</span>
+                    <span class="podium-name">ADAM MAŁYSZ</span>
+                    <span class="podium-pts">755 PKT</span>
+                  </div>
+                  <div class="podium-pedestal">3</div>
+                </div>
+              </div>
+
+              <div class="comp-summary-box">
+                <div class="summary-title">📋 PODSUMOWANIE KONKURSU</div>
+                <div class="summary-rows">
+                  <div class="summary-row">
+                    <span class="summary-key">📅 Data</span>
+                    <span class="summary-val">15.12.2026</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-key">👥 Liczba graczy</span>
+                    <span class="summary-val accent">9 graczy</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-key">⚡ Przewaga 1.–2.</span>
+                    <span class="summary-val">+4 pkt</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-key">✨ Wyróżnienie</span>
+                    <span class="summary-val cyan">1. podium Michauu · różnica 4 pkt</span>
+                  </div>
+                </div>
+              </div>
             </div>
+
             <div class="fb-caption-box">
               <p>Kolejna dawka emocji na skoczni – siódme zawody ósmego sezonu NTWDSJ2.1 właśnie przeszły do historii!</p>
               <p>Walka o zwycięstwo była niewiarygodnie ciasna – ANDRZEJ zgarnął wygraną dosłownie o błysk ślizgu narty przed MICHAUU, który był o włos od swojego premierowego triumfu. Na trzecim stopniu podium zawody ukończył ADAM MAŁYSZ.</p>
@@ -1108,7 +1305,7 @@
             </div>
             <div class="news-card-actions">
               <button class="retro-btn retro-btn-primary" style="padding: 7px 12px; font-size: 12.5px;" onclick="openSeason8Comp(7)">
-                📊 WYNIKI KONKURSU #7 (9 OS.)
+                📊 PEŁNE WYNIKI KONKURSU #7 (9 OS.)
               </button>
               <a href="https://www.facebook.com/events/1670736847971650/?post_id=1743440437367957&view=permalink" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 12px; font-size: 12.5px;">
                 ↗ POST NA FB
@@ -1118,15 +1315,62 @@
 
           <article class="news-card comp-news">
             <div class="news-meta">
-              <span style="color: var(--dsj-yellow-bright);">10 GRU 2026 (KONKURS: 08.12.2026)</span>
+              <span style="color: var(--dsj-yellow-bright);">10 GRU 2026</span>
               <span>NTWDSJ2.1 #8 · KONKURS #6</span>
             </div>
             <h3 class="news-heading">Zawody #6: Czwarte zwycięstwo Ajzenbiśli (950 pkt!), Felek wraca na podium!</h3>
-            <div class="news-podium">
-              <span class="podium-chip p1">🥇 1. AJZENBIŚLA (950)</span>
-              <span class="podium-chip p2">🥈 2. ADAM MAŁYSZ (890)</span>
-              <span class="podium-chip p3">🥉 3. FELEK (780)</span>
+
+            <div class="comp-news-showcase">
+              <div class="podium-stage" aria-label="Podium konkursu #6">
+                <div class="podium-slot place-2">
+                  <div class="podium-player">
+                    <span class="podium-medal">🥈</span>
+                    <span class="podium-name">ADAM MAŁYSZ</span>
+                    <span class="podium-pts">890 PKT</span>
+                  </div>
+                  <div class="podium-pedestal">2</div>
+                </div>
+                <div class="podium-slot place-1">
+                  <div class="podium-player">
+                    <span class="podium-medal">🥇</span>
+                    <span class="podium-name">AJZENBIŚLA</span>
+                    <span class="podium-pts">950 PKT</span>
+                  </div>
+                  <div class="podium-pedestal">1</div>
+                </div>
+                <div class="podium-slot place-3">
+                  <div class="podium-player">
+                    <span class="podium-medal">🥉</span>
+                    <span class="podium-name">FELEK</span>
+                    <span class="podium-pts">780 PKT</span>
+                  </div>
+                  <div class="podium-pedestal">3</div>
+                </div>
+              </div>
+
+              <div class="comp-summary-box">
+                <div class="summary-title">📋 PODSUMOWANIE KONKURSU</div>
+                <div class="summary-rows">
+                  <div class="summary-row">
+                    <span class="summary-key">📅 Data</span>
+                    <span class="summary-val">08.12.2026</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-key">👥 Liczba graczy</span>
+                    <span class="summary-val accent">7 graczy</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-key">⚡ Przewaga 1.–2.</span>
+                    <span class="summary-val">+60 pkt</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-key">✨ Wyróżnienie</span>
+                    <span class="summary-val cyan">Rekordowy wynik: 950 pkt</span>
+                  </div>
+                </div>
+              </div>
             </div>
+
             <div class="fb-caption-box">
               <p>Skok po skoku, runda po rundzie – szóste zawody ósmego sezonu NTWDSJ2.1 już za nami!</p>
               <p>Znów było gorąco na progu i na zeskoku. Najlepiej poradził sobie AJZENBIŚLA, który zgarnia kolejne zwycięstwo. Drugie miejsce wywalczył ADAM MAŁYSZ, a na najniższym stopniu podium zameldował się FELEK.</p>
@@ -1134,7 +1378,7 @@
             </div>
             <div class="news-card-actions">
               <button class="retro-btn retro-btn-primary" style="padding: 7px 12px; font-size: 12.5px;" onclick="openSeason8Comp(6)">
-                📊 WYNIKI KONKURSU #6 (7 OS.)
+                📊 PEŁNE WYNIKI KONKURSU #6 (7 OS.)
               </button>
               <a href="https://www.facebook.com/events/1670736847971650/?post_id=1736503294728338&view=permalink" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 12px; font-size: 12.5px;">
                 ↗ POST NA FB
@@ -1144,15 +1388,62 @@
 
           <article class="news-card comp-news">
             <div class="news-meta">
-              <span style="color: var(--dsj-yellow-bright);">07 GRU 2026 (KONKURS: 01.12.2026)</span>
+              <span style="color: var(--dsj-yellow-bright);">07 GRU 2026</span>
               <span>NTWDSJ2.1 #8 · KONKURS #5</span>
             </div>
             <h3 class="news-heading">Zawody #5: Wielki powrót trio AAA na podium – triumf Ajzenbiśli!</h3>
-            <div class="news-podium">
-              <span class="podium-chip p1">🥇 1. AJZENBIŚLA (644)</span>
-              <span class="podium-chip p2">🥈 2. ADAM MAŁYSZ (598)</span>
-              <span class="podium-chip p3">🥉 3. ANDRZEJ (596)</span>
+
+            <div class="comp-news-showcase">
+              <div class="podium-stage" aria-label="Podium konkursu #5">
+                <div class="podium-slot place-2">
+                  <div class="podium-player">
+                    <span class="podium-medal">🥈</span>
+                    <span class="podium-name">ADAM MAŁYSZ</span>
+                    <span class="podium-pts">598 PKT</span>
+                  </div>
+                  <div class="podium-pedestal">2</div>
+                </div>
+                <div class="podium-slot place-1">
+                  <div class="podium-player">
+                    <span class="podium-medal">🥇</span>
+                    <span class="podium-name">AJZENBIŚLA</span>
+                    <span class="podium-pts">644 PKT</span>
+                  </div>
+                  <div class="podium-pedestal">1</div>
+                </div>
+                <div class="podium-slot place-3">
+                  <div class="podium-player">
+                    <span class="podium-medal">🥉</span>
+                    <span class="podium-name">ANDRZEJ</span>
+                    <span class="podium-pts">596 PKT</span>
+                  </div>
+                  <div class="podium-pedestal">3</div>
+                </div>
+              </div>
+
+              <div class="comp-summary-box">
+                <div class="summary-title">📋 PODSUMOWANIE KONKURSU</div>
+                <div class="summary-rows">
+                  <div class="summary-row">
+                    <span class="summary-key">📅 Data</span>
+                    <span class="summary-val">01.12.2026</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-key">👥 Liczba graczy</span>
+                    <span class="summary-val accent">14 graczy</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-key">⚡ Przewaga 1.–2.</span>
+                    <span class="summary-val">+46 pkt</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-key">✨ Wyróżnienie</span>
+                    <span class="summary-val cyan">Trio AAA w komplecie</span>
+                  </div>
+                </div>
+              </div>
             </div>
+
             <div class="fb-caption-box">
               <p>Kolejne skoki za nami – piąte zawody ósmego sezonu NTWDSJ2.1 już odhaczone!</p>
               <p>Frekwencja znów dopisała – na belce zasiadło 14 zawodników, a na skoczni powitaliśmy kolejnego debiutanta. Wielkie brawa dla JAY JET za odwagę i dołączenie do stawki!</p>
@@ -1161,7 +1452,7 @@
             </div>
             <div class="news-card-actions">
               <button class="retro-btn retro-btn-primary" style="padding: 7px 12px; font-size: 12.5px;" onclick="openSeason8Comp(5)">
-                📊 WYNIKI KONKURSU #5 (14 OS.)
+                📊 PEŁNE WYNIKI KONKURSU #5 (14 OS.)
               </button>
               <a href="https://www.facebook.com/events/1670736847971650/?post_id=1732760338435967&view=permalink" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 12px; font-size: 12.5px;">
                 ↗ POST NA FB
@@ -1171,15 +1462,62 @@
 
           <article class="news-card comp-news">
             <div class="news-meta">
-              <span style="color: var(--dsj-yellow-bright);">26 LIS 2026 (KONKURS: 24.11.2026)</span>
+              <span style="color: var(--dsj-yellow-bright);">26 LIS 2026</span>
               <span>NTWDSJ2.1 #8 · KONKURS #4</span>
             </div>
             <h3 class="news-heading">Zawody #4: Matti Nykanen najlepszy w thrillerze – tylko 106 pkt między 1. a 7. miejscem!</h3>
-            <div class="news-podium">
-              <span class="podium-chip p1">🥇 1. MATTI NYKANEN (751)</span>
-              <span class="podium-chip p2">🥈 2. SEWEK (729)</span>
-              <span class="podium-chip p3">🥉 3. FELEK (713)</span>
+
+            <div class="comp-news-showcase">
+              <div class="podium-stage" aria-label="Podium konkursu #4">
+                <div class="podium-slot place-2">
+                  <div class="podium-player">
+                    <span class="podium-medal">🥈</span>
+                    <span class="podium-name">SEWEK</span>
+                    <span class="podium-pts">729 PKT</span>
+                  </div>
+                  <div class="podium-pedestal">2</div>
+                </div>
+                <div class="podium-slot place-1">
+                  <div class="podium-player">
+                    <span class="podium-medal">🥇</span>
+                    <span class="podium-name">MATTI NYKANEN</span>
+                    <span class="podium-pts">751 PKT</span>
+                  </div>
+                  <div class="podium-pedestal">1</div>
+                </div>
+                <div class="podium-slot place-3">
+                  <div class="podium-player">
+                    <span class="podium-medal">🥉</span>
+                    <span class="podium-name">FELEK</span>
+                    <span class="podium-pts">713 PKT</span>
+                  </div>
+                  <div class="podium-pedestal">3</div>
+                </div>
+              </div>
+
+              <div class="comp-summary-box">
+                <div class="summary-title">📋 PODSUMOWANIE KONKURSU</div>
+                <div class="summary-rows">
+                  <div class="summary-row">
+                    <span class="summary-key">📅 Data</span>
+                    <span class="summary-val">24.11.2026</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-key">👥 Liczba graczy</span>
+                    <span class="summary-val accent">10 graczy</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-key">⚡ Przewaga 1.–2.</span>
+                    <span class="summary-val">+22 pkt</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-key">✨ Wyróżnienie</span>
+                    <span class="summary-val cyan">TOP 7 w 106 pkt · bez AAA</span>
+                  </div>
+                </div>
+              </div>
             </div>
+
             <div class="fb-caption-box">
               <p>Maszyna ruszyła i nie zwalnia tempa! Czwarte zawody ósmego sezonu NTWDSJ2.1 mamy już za sobą.</p>
               <p>Rywalizacja była niezwykle zacięta – walka o czołówkę trwała do samego końca, a losy top 7 ważyły się aż do ostatniej skoczni. Różnica między pierwszym a siódmym miejscem wyniosła zaledwie 106 punktów! Najlepiej tę próbę nerwów wytrzymał MATTI NYKANEN, który zgarnął zwycięstwo. Drugie miejsce zajął SEWEK, a podium uzupełnił FELEK. Tym razem na pudle zabrakło jakiegokolwiek przedstawiciela legendarnego trio AAA – emocji nie brakuje!</p>
@@ -1187,7 +1525,7 @@
             </div>
             <div class="news-card-actions">
               <button class="retro-btn retro-btn-primary" style="padding: 7px 12px; font-size: 12.5px;" onclick="openSeason8Comp(4)">
-                📊 WYNIKI KONKURSU #4 (10 OS.)
+                📊 PEŁNE WYNIKI KONKURSU #4 (10 OS.)
               </button>
               <a href="https://www.facebook.com/events/1670736847971650/?post_id=1721213642923970&view=permalink" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 12px; font-size: 12.5px;">
                 ↗ POST NA FB
@@ -1197,15 +1535,62 @@
 
           <article class="news-card comp-news">
             <div class="news-meta">
-              <span style="color: var(--dsj-yellow-bright);">23 LIS 2026 (KONKURS: 17.11.2026)</span>
+              <span style="color: var(--dsj-yellow-bright);">23 LIS 2026</span>
               <span>NTWDSJ2.1 #8 · KONKURS #3</span>
             </div>
             <h3 class="news-heading">Zawody #3: Ajzenbiśla broni żółtego plastronu, podium Mostowa33 i 5 debiutantów!</h3>
-            <div class="news-podium">
-              <span class="podium-chip p1">🥇 1. AJZENBIŚLA (632)</span>
-              <span class="podium-chip p2">🥈 2. ANDRZEJ (580)</span>
-              <span class="podium-chip p3">🥉 3. MOSTOWA33 (576)</span>
+
+            <div class="comp-news-showcase">
+              <div class="podium-stage" aria-label="Podium konkursu #3">
+                <div class="podium-slot place-2">
+                  <div class="podium-player">
+                    <span class="podium-medal">🥈</span>
+                    <span class="podium-name">ANDRZEJ</span>
+                    <span class="podium-pts">580 PKT</span>
+                  </div>
+                  <div class="podium-pedestal">2</div>
+                </div>
+                <div class="podium-slot place-1">
+                  <div class="podium-player">
+                    <span class="podium-medal">🥇</span>
+                    <span class="podium-name">AJZENBIŚLA</span>
+                    <span class="podium-pts">632 PKT</span>
+                  </div>
+                  <div class="podium-pedestal">1</div>
+                </div>
+                <div class="podium-slot place-3">
+                  <div class="podium-player">
+                    <span class="podium-medal">🥉</span>
+                    <span class="podium-name">MOSTOWA33</span>
+                    <span class="podium-pts">576 PKT</span>
+                  </div>
+                  <div class="podium-pedestal">3</div>
+                </div>
+              </div>
+
+              <div class="comp-summary-box">
+                <div class="summary-title">📋 PODSUMOWANIE KONKURSU</div>
+                <div class="summary-rows">
+                  <div class="summary-row">
+                    <span class="summary-key">📅 Data</span>
+                    <span class="summary-val">17.11.2026</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-key">👥 Liczba graczy</span>
+                    <span class="summary-val accent">15 graczy</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-key">⚡ Przewaga 1.–2.</span>
+                    <span class="summary-val">+52 pkt</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-key">✨ Wyróżnienie</span>
+                    <span class="summary-val cyan">5 debiutantów · 15 graczy</span>
+                  </div>
+                </div>
+              </div>
             </div>
+
             <div class="fb-caption-box">
               <p>Maszyna ruszyła i nie zwalnia tempa! Trzecie zawody ósmego sezonu NTWDSJ2.1 mamy już za sobą.</p>
               <p>Rywalizacja ponownie stała na najwyższym poziomie, ale żółty plastron lidera najwyraźniej dodał skrzydeł! Zmagania po raz kolejny wygrał AJZENBIŚLA, potwierdzając swoją fenomenalną dyspozycję i umacniając się na prowadzeniu w klasyfikacji generalnej. Tuż za nim wylądował Andrzej, a podium uzupełniła MOSTOWA33. Legendarne trio AAA znów bez pełnej obsady na pudle – robi się naprawdę ciekawie!</p>
@@ -1214,7 +1599,7 @@
             </div>
             <div class="news-card-actions">
               <button class="retro-btn retro-btn-primary" style="padding: 7px 12px; font-size: 12.5px;" onclick="openSeason8Comp(3)">
-                📊 WYNIKI KONKURSU #3 (15 OS.)
+                📊 PEŁNE WYNIKI KONKURSU #3 (15 OS.)
               </button>
               <a href="https://www.facebook.com/events/1670736847971650/?post_id=1717900043255330&view=permalink" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 12px; font-size: 12.5px;">
                 ↗ POST NA FB
@@ -1224,15 +1609,62 @@
 
           <article class="news-card comp-news">
             <div class="news-meta">
-              <span style="color: var(--dsj-yellow-bright);">12 LIS 2026 (KONKURS: 10.11.2026)</span>
+              <span style="color: var(--dsj-yellow-bright);">12 LIS 2026</span>
               <span>NTWDSJ2.1 #8 · KONKURS #2</span>
             </div>
             <h3 class="news-heading">Zawody #2: Dominacja Ajzenbiśli (746/900 pkt) i drugi komplet z rzędu!</h3>
-            <div class="news-podium">
-              <span class="podium-chip p1">🥇 1. AJZENBIŚLA (746)</span>
-              <span class="podium-chip p2">🥈 2. ADAM MAŁYSZ (660)</span>
-              <span class="podium-chip p3">🥉 3. BULOKLEP (518)</span>
+
+            <div class="comp-news-showcase">
+              <div class="podium-stage" aria-label="Podium konkursu #2">
+                <div class="podium-slot place-2">
+                  <div class="podium-player">
+                    <span class="podium-medal">🥈</span>
+                    <span class="podium-name">ADAM MAŁYSZ</span>
+                    <span class="podium-pts">660 PKT</span>
+                  </div>
+                  <div class="podium-pedestal">2</div>
+                </div>
+                <div class="podium-slot place-1">
+                  <div class="podium-player">
+                    <span class="podium-medal">🥇</span>
+                    <span class="podium-name">AJZENBIŚLA</span>
+                    <span class="podium-pts">746 PKT</span>
+                  </div>
+                  <div class="podium-pedestal">1</div>
+                </div>
+                <div class="podium-slot place-3">
+                  <div class="podium-player">
+                    <span class="podium-medal">🥉</span>
+                    <span class="podium-name">BULOKLEP</span>
+                    <span class="podium-pts">518 PKT</span>
+                  </div>
+                  <div class="podium-pedestal">3</div>
+                </div>
+              </div>
+
+              <div class="comp-summary-box">
+                <div class="summary-title">📋 PODSUMOWANIE KONKURSU</div>
+                <div class="summary-rows">
+                  <div class="summary-row">
+                    <span class="summary-key">📅 Data</span>
+                    <span class="summary-val">10.11.2026</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-key">👥 Liczba graczy</span>
+                    <span class="summary-val accent">16 (komplet!)</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-key">⚡ Przewaga 1.–2.</span>
+                    <span class="summary-val">+86 pkt</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-key">✨ Wyróżnienie</span>
+                    <span class="summary-val cyan">Komplet 16/16 · 746/900 pkt</span>
+                  </div>
+                </div>
+              </div>
             </div>
+
             <div class="fb-caption-box">
               <p>Maszyna ruszyła i już się nie zatrzymuje! Drugie zawody ósmego sezonu NTWDSJ2.1 mamy już za nami.</p>
               <p>Po raz kolejny – i po raz pierwszy w historii serii, co warto podkreślić – zanotowaliśmy komplet graczy z rzędu! Tym razem powitaliśmy kolejnych trzech debiutantów. Wielkie brawa dla ROYB3R, CEZARY KULESZA oraz SIWY BAJERANT!</p>
@@ -1242,7 +1674,7 @@
             </div>
             <div class="news-card-actions">
               <button class="retro-btn retro-btn-primary" style="padding: 7px 12px; font-size: 12.5px;" onclick="openSeason8Comp(2)">
-                📊 WYNIKI KONKURSU #2 (16 OS.)
+                📊 PEŁNE WYNIKI KONKURSU #2 (16 OS.)
               </button>
               <a href="https://www.facebook.com/pomysldsj2poznan/posts/pfbid05gJ529wqbnk19Uq3R2hN5UQ2QctL8YCnJd7oXP4cgCLZa6NsLjVz6YnnydnaKjhNl" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 12px; font-size: 12.5px;">
                 ↗ POST NA FB
@@ -1252,15 +1684,62 @@
 
           <article class="news-card comp-news">
             <div class="news-meta">
-              <span style="color: var(--dsj-yellow-bright);">05 LIS 2026 (KONKURS: 03.11.2026)</span>
+              <span style="color: var(--dsj-yellow-bright);">05 LIS 2026</span>
               <span>NTWDSJ2.1 #8 · KONKURS #1</span>
             </div>
             <h3 class="news-heading">Zawody #1 (Inauguracja): Andrzej wygrywa na otwarcie 8. sezonu!</h3>
-            <div class="news-podium">
-              <span class="podium-chip p1">🥇 1. ANDRZEJ (606)</span>
-              <span class="podium-chip p2">🥈 2. MATTI NYKANEN (573)</span>
-              <span class="podium-chip p3">🥉 3. AJZENBIŚLA (553)</span>
+
+            <div class="comp-news-showcase">
+              <div class="podium-stage" aria-label="Podium konkursu #1">
+                <div class="podium-slot place-2">
+                  <div class="podium-player">
+                    <span class="podium-medal">🥈</span>
+                    <span class="podium-name">MATTI NYKANEN</span>
+                    <span class="podium-pts">573 PKT</span>
+                  </div>
+                  <div class="podium-pedestal">2</div>
+                </div>
+                <div class="podium-slot place-1">
+                  <div class="podium-player">
+                    <span class="podium-medal">🥇</span>
+                    <span class="podium-name">ANDRZEJ</span>
+                    <span class="podium-pts">606 PKT</span>
+                  </div>
+                  <div class="podium-pedestal">1</div>
+                </div>
+                <div class="podium-slot place-3">
+                  <div class="podium-player">
+                    <span class="podium-medal">🥉</span>
+                    <span class="podium-name">AJZENBIŚLA</span>
+                    <span class="podium-pts">553 PKT</span>
+                  </div>
+                  <div class="podium-pedestal">3</div>
+                </div>
+              </div>
+
+              <div class="comp-summary-box">
+                <div class="summary-title">📋 PODSUMOWANIE KONKURSU</div>
+                <div class="summary-rows">
+                  <div class="summary-row">
+                    <span class="summary-key">📅 Data</span>
+                    <span class="summary-val">03.11.2026</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-key">👥 Liczba graczy</span>
+                    <span class="summary-val accent">16 (komplet!)</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-key">⚡ Przewaga 1.–2.</span>
+                    <span class="summary-val">+33 pkt</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-key">✨ Wyróżnienie</span>
+                    <span class="summary-val cyan">Komplet 16/16 · 8 zwycięzców skoczni</span>
+                  </div>
+                </div>
+              </div>
             </div>
+
             <div class="fb-caption-box">
               <p>Za nami wielka inauguracja nowego, już ósmego sezonu NTWDSJ2.1! Powróciliśmy do skakania po letniej przerwie i rozpoczęliśmy go z prawdziwym przytupem.</p>
               <p>Na starcie zameldowało się aż 16 graczy (aż zapachniało kwalifikacjami!), w tym 4 debiutantów w tej legendarnej serii zawodów. Wielkie brawa dla całej czwórki: MOSTOWA33, SKIBA, AHONEN oraz CRAZY FIFI!</p>
@@ -1270,13 +1749,15 @@
             </div>
             <div class="news-card-actions">
               <button class="retro-btn retro-btn-primary" style="padding: 7px 12px; font-size: 12.5px;" onclick="openSeason8Comp(1)">
-                📊 WYNIKI KONKURSU #1 (16 OS.)
+                📊 PEŁNE WYNIKI KONKURSU #1 (16 OS.)
               </button>
               <a href="https://www.facebook.com/pomysldsj2poznan/posts/pfbid0ogLRrs4fpFgNsp1G2bGB2zquVUtKWNvYNSCXfQXLYkQyDdJ6HDzf5rKAjk9KHe63l" target="_blank" rel="noopener noreferrer" class="retro-btn" style="padding: 7px 12px; font-size: 12.5px;">
                 ↗ POST NA FB
               </a>
             </div>
           </article>
+
+
 
           <article class="news-card" style="border: 2px solid var(--dsj-yellow-bright); box-shadow: 0 0 16px rgba(223, 212, 69, 0.25);">
             <div class="news-meta">
